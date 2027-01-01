@@ -1,9 +1,9 @@
 package com.ojasx.Fleetflow_Auth.entity;
 
+import com.ojasx.Fleetflow_Auth.AuthProvider;
+import com.ojasx.Fleetflow_Auth.UserRole;
 import jakarta.persistence.*;
 import lombok.*;
-
-import java.security.AuthProvider;
 import java.time.LocalDateTime;
 
 @Entity

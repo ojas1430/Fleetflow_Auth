@@ -9,5 +9,5 @@ public interface EmailOtpRepository extends JpaRepository<EmailOtpEntity, Long> 
 
     Optional<EmailOtpEntity> findTopByEmailOrderByCreatedAtDesc(String email);
 
-    void deleteAllByEmail(String email);
+    void deleteByEmailAndVerifiedFalse(String email);
 }

@@ -10,4 +10,5 @@ public class FleetflowAuthApplication {
 		SpringApplication.run(FleetflowAuthApplication.class, args);
 	}
 
+
 }
