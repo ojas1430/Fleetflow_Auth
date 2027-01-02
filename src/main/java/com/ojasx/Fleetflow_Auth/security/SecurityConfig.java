@@ -1,4 +1,4 @@
-package com.ojasx.Fleetflow_Auth.config;
+package com.ojasx.Fleetflow_Auth.security;
 
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
