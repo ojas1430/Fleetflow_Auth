@@ -68,7 +68,7 @@ public class EmailOtpService {
     }
 
     @Transactional
-    public String verifyOtp(VerifyOtpRequestDTO request) {
+    public boolean verifyOtp(VerifyOtpRequestDTO request) {
 
         EmailOtpEntity entity = emailOtpRepository
                 .findTopByEmailOrderByCreatedAtDesc(request.getEmail())
@@ -76,15 +76,15 @@ public class EmailOtpService {
                         new RuntimeException("OTP not found"));
 
         if (entity.isVerified()) {
-            return "Email already verified";
+            throw new RuntimeException("OTP already used");
         }
 
         if (entity.getExpiresAt().isBefore(LocalDateTime.now())) {
-            return "OTP expired";
+            throw new RuntimeException("OTP expired");
         }
 
         if (entity.getAttempts() >= 5) {
-            return "Maximum OTP attempts exceeded";
+            throw new RuntimeException("Maximum OTP attempts exceeded");
         }
 
         entity.setAttempts(entity.getAttempts() + 1);
@@ -94,12 +94,12 @@ public class EmailOtpService {
                 entity.getOtpHash())) {
 
             emailOtpRepository.save(entity);
-            return "Invalid OTP";
+            return false;
         }
 
         entity.setVerified(true);
         emailOtpRepository.save(entity);
 
-        return "Email verified successfully";
+        return true;
     }
 }
